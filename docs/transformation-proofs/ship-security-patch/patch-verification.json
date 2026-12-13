@@ -44,8 +44,19 @@
     "suggested_new_cases": 3,
     "selected_cases_with_environment_warning": 4,
     "exact_commit_github_deployment_records": 0,
-    "candidate_bound_hosted_execution": "unverified",
+    "candidate_bound_hosted_execution": "not verified",
     "check_url": "https://github.com/contextqaai/contextqa-docs-evidence/pull/15/checks",
-    "comment_url": "https://github.com/contextqaai/contextqa-docs-evidence/pull/15#issuecomment-7675473716"
-  }
+    "comment_url": "https://github.com/contextqaai/contextqa-docs-evidence/pull/15#issuecomment-7675473716",
+    "fallback_run": {
+      "id": 279,
+      "timing": "PRE_MERGE",
+      "status": "completed",
+      "result": "failure",
+      "passed": 1,
+      "failed": 5,
+      "candidate_deployment_binding": "unverified"
+    },
+    "analysis_url": "https://ship-5.contextqa.com/td/1/pull-requests/43"
+  },
+  "exact_commit_local_preview": "local-preview-receipt.json"
 }
