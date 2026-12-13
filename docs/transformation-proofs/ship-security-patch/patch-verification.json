@@ -1,0 +1,51 @@
+{
+  "repository": "contextqaai/contextqa-docs-evidence",
+  "pull_request": 15,
+  "candidate_commit": "1e6a6bc8e8637d98e84d32c5c09d44893e93dcf1",
+  "baseline_commit": "70c38d270df7b1e696bcd9b09cfd30e41035a547",
+  "advisory_source": "GitHub Advisory Database package-version lookup",
+  "baseline": {
+    "version": "12.1.1",
+    "advisory_records": 25,
+    "severity_counts": {
+      "critical": 1,
+      "high": 15,
+      "medium": 9
+    }
+  },
+  "candidate": {
+    "version": "13.0.0",
+    "advisory_records": 0,
+    "severity_counts": {}
+  },
+  "lock_sha256": {
+    "baseline": "a463b52f51a66cca6c9b454ea2a1d86b79c201c104d563cc1b9242428eb85a35",
+    "candidate": "3432a30b57ae6a7142e6e47260660491543d9e29d797933b2eabcaa756c948b0"
+  },
+  "verification": {
+    "python": "3.12.16",
+    "image_regression_baseline": "4 passed",
+    "image_regression_candidate": "4 passed",
+    "candidate_wrapper_suite": "195 passed",
+    "image_checks": [
+      "crop geometry and pixels",
+      "redaction and metadata removal",
+      "outline rendering",
+      "edit bounds"
+    ]
+  },
+  "ship": {
+    "app": "cqa-ship",
+    "check": "ContextQA impact",
+    "check_run_id": 151133781050,
+    "impact_analysis": "completed",
+    "affected_existing_cases": 11,
+    "queued_existing_cases": 6,
+    "suggested_new_cases": 3,
+    "selected_cases_with_environment_warning": 4,
+    "exact_commit_github_deployment_records": 0,
+    "candidate_bound_hosted_execution": "unverified",
+    "check_url": "https://github.com/contextqaai/contextqa-docs-evidence/pull/15/checks",
+    "comment_url": "https://github.com/contextqaai/contextqa-docs-evidence/pull/15#issuecomment-7675473716"
+  }
+}
