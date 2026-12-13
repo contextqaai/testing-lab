@@ -31,6 +31,22 @@ flowchart LR
 - **Apply and independently check the patch.** Codex updated the two dependency pins and tested crop geometry and pixels, redaction and metadata removal, outline rendering, and out-of-bounds edit rejection using ordinary synthetic images. Both locks installed cleanly and the same checks passed.
 - **Verify with Ship.** On the exact patch commit, Ship completed impact analysis and reported 11 affected cases. Its [PR comment](https://github.com/contextqaai/contextqa-docs-evidence/pull/15#issuecomment-7675473716) queued six existing tests and suggested three new cases. Ship also warned that four selected cases could exercise the wrong environment because of test bindings. GitHub showed no deployment for the patched commit at evidence collection. The green check records impact analysis. A hosted regression result still needs evidence tying the tested deployment to the patch.
 
+## Exact-commit preview and Ship follow-up
+
+The exact PR commit, `1e6a6bc8e8637d98e84d32c5c09d44893e93dcf1`, built successfully and ran in an authenticated, loopback-only preview with a fresh PostgreSQL 17.12 database. [Local preview receipt](local-preview-receipt.json)
+
+| Layer | What was verified |
+| --- | --- |
+| Function | The same crop, outline, redaction, and edit-boundary checks passed on both Pillow versions. |
+| Web | The React build succeeded, all 19 frontend tests passed, and the running preview served the built frontend. |
+| API | The running preview returned HTTP 401 for a protected endpoint without a session and HTTP 200 after local authentication. The private response included `Cache-Control: no-store`. |
+| Database | All seven migrations applied to a disposable database. The hosted suite passed all 68 tests under each dependency lock, including access-control and persisted-record assertions. |
+| Dependency advisories | Public advisory queries returned no matches for the 37 versions in the candidate hosted lock when checked. These are point-in-time results within the queried sources. |
+
+**Separate Ship run.** [Analysis 43](https://ship-5.contextqa.com/td/1/pull-requests/43) records pre-merge run **279**, with one passed case and five failed cases. The run did not establish a deployment binding for the patched commit. ContextQA recorded screenshots for run steps, but they are excluded from this case study because they cannot show the expected build. A hosted rerun needs an authenticated nonproduction preview reachable from Ship, with test URL bindings verified for the patched commit.
+
+The confirmed security finding is the outdated Pillow dependency. The checks above verify the patch and selected safeguards across app layers. They do not establish that the web, API, or database is free of vulnerabilities.
+
 ## Inspect or repeat the evidence
 
 1. Review the [pinned candidate commit](https://github.com/contextqaai/contextqa-docs-evidence/commit/1e6a6bc8e8637d98e84d32c5c09d44893e93dcf1) and the [baseline runtime lock](https://github.com/contextqaai/contextqa-docs-evidence/blob/70c38d270df7b1e696bcd9b09cfd30e41035a547/requirements-hosted.lock).
