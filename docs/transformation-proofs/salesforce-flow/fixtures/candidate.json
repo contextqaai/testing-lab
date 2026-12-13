@@ -1,0 +1,6 @@
+{
+  "name": "Candidate opportunity review Flow",
+  "stage": "before-save field update",
+  "when": {"field": "amount", "operator": ">=", "value": "100000.00"},
+  "assign": {"reviewRequired": true}
+}

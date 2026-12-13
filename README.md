@@ -75,6 +75,8 @@ This is an educational learning resource. Original source, licenses and credits 
 
 ## Reproduce, triage and fix
 
+[Explore the transformation proof pack](docs/transformation-proofs/README.md) for before-and-after browser evidence, a runnable Salesforce Flow acceptance exercise and enterprise cutover worksheets.
+
 [Explore the two evidence-backed cases](https://contextqaai.github.io/testing-lab/triage.html): a reproduced API status defect with an open fix PR, and a disclosed browser persistence regression with a verified baseline. [Walkthrough and verification limits](TRIAGE.md).
 
 ## Enterprise environments

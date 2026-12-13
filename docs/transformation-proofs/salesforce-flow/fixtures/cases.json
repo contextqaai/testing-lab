@@ -1,0 +1,9 @@
+[
+  {"id":"blank-amount","events":[{"amount":null}],"expected":[false]},
+  {"id":"below-threshold","events":[{"amount":"99999.99"}],"expected":[false]},
+  {"id":"at-threshold","events":[{"amount":"100000.00"}],"expected":[true]},
+  {"id":"above-threshold","events":[{"amount":"100000.01"}],"expected":[true]},
+  {"id":"cross-cutoff","events":[{"amount":"90000.00"},{"amount":"120000.00"}],"expected":[false,true]},
+  {"id":"retain-review-after-decrease","events":[{"amount":"120000.00"},{"amount":"90000.00"}],"expected":[true,true]},
+  {"id":"repeat-save","events":[{"amount":"120000.00"},{"name":"Renamed opportunity"},{"amount":"120000.00"}],"expected":[true,true,true]}
+]

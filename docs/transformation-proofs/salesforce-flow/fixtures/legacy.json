@@ -1,0 +1,6 @@
+{
+  "name": "Legacy opportunity review rule",
+  "stage": "after-save field update",
+  "when": {"field": "amount", "operator": ">=", "value": "100000.00"},
+  "assign": {"reviewRequired": true}
+}
