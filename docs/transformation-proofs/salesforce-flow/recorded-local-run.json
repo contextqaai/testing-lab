@@ -1,0 +1,137 @@
+{
+  "execution": "Local Python model with synthetic records; no Salesforce runtime",
+  "scope": "One same-record update with an inclusive amount threshold",
+  "native_sandbox_status": "not_run",
+  "fixtures_sha256": {
+    "legacy": "085f2863c8719e40085d08d839c643ee11bbed1f048d1f2659988f982faf6999",
+    "candidate": "d89361610f262edf9e21c8f392330eabe0611d12bf41161919b751cb259a9df4",
+    "cases": "7be0700bcaced797e76f9115a4147f3b1567cbfd84d1fc4dde7dc9b0695c2cc7"
+  },
+  "contract_pass": true,
+  "strict_boundary_variant_rejected_by": [
+    "at-threshold"
+  ],
+  "results": [
+    {
+      "id": "blank-amount",
+      "expected": [
+        false
+      ],
+      "legacy": [
+        false
+      ],
+      "candidate": [
+        false
+      ],
+      "strict_boundary_variant": [
+        false
+      ]
+    },
+    {
+      "id": "below-threshold",
+      "expected": [
+        false
+      ],
+      "legacy": [
+        false
+      ],
+      "candidate": [
+        false
+      ],
+      "strict_boundary_variant": [
+        false
+      ]
+    },
+    {
+      "id": "at-threshold",
+      "expected": [
+        true
+      ],
+      "legacy": [
+        true
+      ],
+      "candidate": [
+        true
+      ],
+      "strict_boundary_variant": [
+        false
+      ]
+    },
+    {
+      "id": "above-threshold",
+      "expected": [
+        true
+      ],
+      "legacy": [
+        true
+      ],
+      "candidate": [
+        true
+      ],
+      "strict_boundary_variant": [
+        true
+      ]
+    },
+    {
+      "id": "cross-cutoff",
+      "expected": [
+        false,
+        true
+      ],
+      "legacy": [
+        false,
+        true
+      ],
+      "candidate": [
+        false,
+        true
+      ],
+      "strict_boundary_variant": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "retain-review-after-decrease",
+      "expected": [
+        true,
+        true
+      ],
+      "legacy": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "strict_boundary_variant": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "repeat-save",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "legacy": [
+        true,
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true,
+        true
+      ],
+      "strict_boundary_variant": [
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "contextqa-angular-workflow-proof",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node run.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

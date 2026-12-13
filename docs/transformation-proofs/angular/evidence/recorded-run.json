@@ -1,0 +1,178 @@
+{
+  "experiment": "Task persistence in the Angular TodoMVC reference app",
+  "scope": "Local Playwright execution on an open-source-derived Angular reference app and a local persistence patch. No framework-version change and no Ship or ContextQA product execution.",
+  "dateUtc": "2026-12-13T12:04:51.160Z",
+  "chromium": "145.0.7632.6",
+  "baselineSha256": "dc0dec5d0ae1c812a251414fa1d4110b84a1b6c43e79cfb14487f3a10fa4b9de",
+  "candidateSha256": "8a928aa7da944002cfab600c776ca2ba9c089b81cba92445c12c9b348b9a4e6d",
+  "limitations": [
+    "Patch applied to the prebuilt bundle in memory",
+    "Synthetic task data",
+    "Checkbox-by-checkbox edits and cross-tab synchronization were not in scope",
+    "No migration or customer ROI measured"
+  ],
+  "runs": [
+    {
+      "treatment": "baseline",
+      "iteration": 1,
+      "angularVersion": "21.2.11",
+      "checks": [
+        {
+          "name": "Create two distinct tasks",
+          "passed": true
+        },
+        {
+          "name": "Mark both tasks complete",
+          "passed": true
+        },
+        {
+          "name": "Keep both task titles after reload",
+          "passed": false
+        },
+        {
+          "name": "Keep completion state after reload",
+          "passed": false
+        },
+        {
+          "name": "Clear completed tasks and keep them cleared after reload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "treatment": "baseline",
+      "iteration": 2,
+      "angularVersion": "21.2.11",
+      "checks": [
+        {
+          "name": "Create two distinct tasks",
+          "passed": true
+        },
+        {
+          "name": "Mark both tasks complete",
+          "passed": true
+        },
+        {
+          "name": "Keep both task titles after reload",
+          "passed": false
+        },
+        {
+          "name": "Keep completion state after reload",
+          "passed": false
+        },
+        {
+          "name": "Clear completed tasks and keep them cleared after reload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "treatment": "baseline",
+      "iteration": 3,
+      "angularVersion": "21.2.11",
+      "checks": [
+        {
+          "name": "Create two distinct tasks",
+          "passed": true
+        },
+        {
+          "name": "Mark both tasks complete",
+          "passed": true
+        },
+        {
+          "name": "Keep both task titles after reload",
+          "passed": false
+        },
+        {
+          "name": "Keep completion state after reload",
+          "passed": false
+        },
+        {
+          "name": "Clear completed tasks and keep them cleared after reload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "treatment": "candidate",
+      "iteration": 1,
+      "angularVersion": "21.2.11",
+      "checks": [
+        {
+          "name": "Create two distinct tasks",
+          "passed": true
+        },
+        {
+          "name": "Mark both tasks complete",
+          "passed": true
+        },
+        {
+          "name": "Keep both task titles after reload",
+          "passed": true
+        },
+        {
+          "name": "Keep completion state after reload",
+          "passed": true
+        },
+        {
+          "name": "Clear completed tasks and keep them cleared after reload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "treatment": "candidate",
+      "iteration": 2,
+      "angularVersion": "21.2.11",
+      "checks": [
+        {
+          "name": "Create two distinct tasks",
+          "passed": true
+        },
+        {
+          "name": "Mark both tasks complete",
+          "passed": true
+        },
+        {
+          "name": "Keep both task titles after reload",
+          "passed": true
+        },
+        {
+          "name": "Keep completion state after reload",
+          "passed": true
+        },
+        {
+          "name": "Clear completed tasks and keep them cleared after reload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "treatment": "candidate",
+      "iteration": 3,
+      "angularVersion": "21.2.11",
+      "checks": [
+        {
+          "name": "Create two distinct tasks",
+          "passed": true
+        },
+        {
+          "name": "Mark both tasks complete",
+          "passed": true
+        },
+        {
+          "name": "Keep both task titles after reload",
+          "passed": true
+        },
+        {
+          "name": "Keep completion state after reload",
+          "passed": true
+        },
+        {
+          "name": "Clear completed tasks and keep them cleared after reload",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
