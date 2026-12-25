@@ -8,6 +8,12 @@ Choose by stack, deployment platform, or modernization task. [Full stack/platfor
 
 Learn to test an application end to end, inspect the evidence, introduce a regression and repeat the workflow on an application you own.
 
+## Start with a no-login pull request check
+
+Run the same persistence check against a sample baseline and a candidate with a deliberate regression. Download the browser receipt, then connect one authorized preview when you are ready.
+
+[Run the sample](https://contextqaai.github.io/testing-lab/first-pr/) · [Connect your coding client](https://contextqaai.github.io/testing-lab/first-pr/setup.html) · [Quickstart and recipes](docs/first-pr/README.md) · [AI software factory guide](https://contextqa.com/ai-software-factory/?utm_source=github&utm_medium=developer_referral&utm_campaign=contextqa_testing_lab&utm_content=readme_first_pr)
+
 | Track | Source / exercise | Environment |
 |---|---|---|
 | React payments | [Open guide](https://github.com/contextqaai/testing-lab-react-payments/blob/develop/lab/README.md) | Source + exercises; hosting pending |

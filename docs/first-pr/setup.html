@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect ContextQA to Claude Code, Codex or Cursor and verify one pull request on an approved preview.">
+  <title>Connect your repo | ContextQA Testing Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header><a href="../" aria-label="ContextQA Testing Lab home"><img src="../contextqa-logo.svg" width="176" alt="ContextQA"></a></header>
+    <section class="hero">
+      <h1>Verify a check on your own preview</h1>
+      <p>Pick a coding client, connect to the official ContextQA MCP server and confirm your workspace before you run anything.</p>
+      <a href="./">Back to the no-login sample</a>
+    </section>
+    <section class="panel">
+      <h2>Connect your coding client</h2>
+      <p>Review each change before running it. Use a trusted checkout and complete ContextQA sign-in yourself when the client prompts you.</p>
+      <details>
+        <summary>Claude Code</summary>
+        <pre><code>claude mcp add --transport http contextqa https://mcp.contextqa.com/mcp</code></pre>
+        <p>Run from your project. Open Claude Code and use <code>/mcp</code> to inspect the server and sign in.</p>
+      </details>
+      <details>
+        <summary>Codex</summary>
+        <pre><code>codex mcp add contextqa --url https://mcp.contextqa.com/mcp
+codex mcp get contextqa</code></pre>
+        <p>The add command registers the server in your user configuration. Use <code>codex mcp login contextqa</code> when ready to authenticate.</p>
+      </details>
+      <details>
+        <summary>Cursor</summary>
+        <p>Merge this entry into the <code>mcpServers</code> object in <code>.cursor/mcp.json</code> for this project, then use Cursor’s MCP settings to connect.</p>
+        <pre><code>{
+  "mcpServers": {
+    "contextqa": {
+      "url": "https://mcp.contextqa.com/mcp"
+    }
+  }
+}</code></pre>
+      </details>
+      <p><a href="https://mcp.contextqa.com/docs">Official setup instructions and troubleshooting</a></p>
+    </section>
+    <section class="next">
+      <h2>Confirm the workspace</h2>
+      <p>Paste this into your agent after connecting. Use a preview URL you are authorized to test and provide a synthetic test identity through the product’s managed fields if needed.</p>
+      <pre><code>Use the connected ContextQA tools in read-only mode. Confirm the account
+and workspace. Show one existing case for the preview and report any
+missing access or configuration. Do not show credentials, modify data,
+run a test, or change GitHub settings.</code></pre>
+      <h2>Verify one pull request</h2>
+      <ol>
+        <li>Compare the deployed commit to the PR head and review the expected behavior and test identity.</li>
+        <li>Inspect the planned assertion, environment and expected usage. Confirm execution before running it.</li>
+        <li>Attach the case result, deployed commit, timestamp and observed behavior to the PR. Keep blocked and skipped checks visible.</li>
+      </ol>
+      <a href="https://contextqa.com/ai-software-factory/?utm_source=github&amp;utm_medium=developer_referral&amp;utm_campaign=contextqa_testing_lab&amp;utm_content=first_pr_setup_factory">See the complete Factory workflow</a>
+    </section>
+  </main>
+</body>
+</html>
