@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a no-login pull request verification sample. Run the same browser assertion on a baseline and a regression, then review the evidence before connecting ContextQA.">
+  <title>Verify your first pull request | ContextQA Testing Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="sample.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../" aria-label="ContextQA Testing Lab home"><img src="../contextqa-logo.svg" width="176" alt="ContextQA"></a>
+    </header>
+    <section class="hero">
+      <h1>Verify your first pull request</h1>
+      <p>Run the same browser check on two versions of a sample app. See what passed, what broke, and what you would send to a reviewer.</p>
+    </section>
+    <section class="panel" aria-labelledby="sample-heading">
+      <h2 id="sample-heading">Try the sample check</h2>
+      <p><strong>Acceptance criterion:</strong> A task you add should still be there after you reload the page.</p>
+      <p>This demo runs in your browser on sample data. It requires no sign-in and uses no ContextQA credits.</p>
+      <button class="button" type="button" id="run" disabled>Run sample check</button>
+      <p id="status" role="status" aria-atomic="true">Ready to compare the baseline and the regression.</p>
+      <noscript><p>Enable JavaScript to run the check, or open the <a href="https://contextqaai.github.io/testing-lab-html-todomvc/">TodoMVC lab</a> to try it by hand.</p></noscript>
+      <div id="results" class="results" hidden>
+        <article>
+          <h3>Baseline build</h3>
+          <p id="baseline-verdict" class="verdict"></p>
+          <p id="baseline-observation"></p>
+        </article>
+        <article>
+          <h3>Candidate with a regression</h3>
+          <p id="regression-verdict" class="verdict"></p>
+          <p id="regression-observation"></p>
+        </article>
+      </div>
+      <button class="button secondary" type="button" id="receipt" hidden>Download sample report</button>
+      <div id="fixture-host" hidden></div>
+    </section>
+    <section class="next" aria-labelledby="own-heading">
+      <h2 id="own-heading">Apply the same check to your preview</h2>
+      <p>Connect ContextQA through Claude Code, Codex or Cursor. Start with one approved check, one reachable preview and one result your reviewer can inspect.</p>
+      <a href="setup.html">Open the first-party setup guide</a>
+      <a href="https://contextqa.com/ai-software-factory/?utm_source=github&amp;utm_medium=developer_referral&amp;utm_campaign=contextqa_testing_lab&amp;utm_content=first_pr_factory_guide">Explore the full AI software factory</a>
+    </section>
+  </main>
+</body>
+</html>
