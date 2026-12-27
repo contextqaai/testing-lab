@@ -1,0 +1,26 @@
+{
+  "exercise": "preview-revision",
+  "version": 1,
+  "ranAt": "2026-12-27T15:07:03.706Z",
+  "expectedRevision": "b72e9c0412acbf50ec1a9444fd166f07060e71ef",
+  "checks": [
+    {
+      "name": "Stale preview",
+      "path": "stale.html",
+      "httpStatus": 200,
+      "observedRevision": "a16f02bf9fb20c253eece912bcd0a59dfd081885",
+      "smokePassed": true,
+      "revisionMatched": false,
+      "verdict": "blocked"
+    },
+    {
+      "name": "Matching preview",
+      "path": "current.html",
+      "httpStatus": 200,
+      "observedRevision": "b72e9c0412acbf50ec1a9444fd166f07060e71ef",
+      "smokePassed": true,
+      "revisionMatched": true,
+      "verdict": "passed"
+    }
+  ]
+}
