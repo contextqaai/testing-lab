@@ -14,6 +14,8 @@ Run the same persistence check against a sample baseline and a candidate with a 
 
 [Run the sample](https://contextqaai.github.io/testing-lab/first-pr/) · [Connect your coding client](https://contextqaai.github.io/testing-lab/first-pr/setup.html) · [Quickstart and recipes](docs/first-pr/README.md) · [AI software factory guide](https://contextqa.com/ai-software-factory/?utm_source=github&utm_medium=developer_referral&utm_campaign=contextqa_testing_lab&utm_content=readme_first_pr)
 
+Using Cursor? [Install the ContextQA Marketplace plugin](https://cursor.com/marketplace/mcp/contextqa), then follow the [first pull request walkthrough](https://contextqaai.github.io/testing-lab/first-pr/setup.html#cursor). Start with the no-login sample to see a passing baseline and a failing candidate before connecting a workspace.
+
 | Track | Source / exercise | Environment |
 |---|---|---|
 | React payments | [Open guide](https://github.com/contextqaai/testing-lab-react-payments/blob/develop/lab/README.md) | Source + exercises; hosting pending |
