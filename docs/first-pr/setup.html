@@ -29,17 +29,28 @@
 codex mcp get contextqa</code></pre>
         <p>The add command registers the server in your user configuration. Use <code>codex mcp login contextqa</code> when ready to authenticate.</p>
       </details>
-      <details>
-        <summary>Cursor</summary>
-        <p>Merge this entry into the <code>mcpServers</code> object in <code>.cursor/mcp.json</code> for this project, then use Cursor’s MCP settings to connect.</p>
+      <section id="cursor">
+        <h3>Cursor</h3>
+        <ol>
+          <li>Open the <a href="https://cursor.com/marketplace/mcp/contextqa">ContextQA listing in Cursor Marketplace</a>, or run <code>/add-plugin contextqa</code> in Cursor chat.</li>
+          <li>Complete ContextQA sign-in in the browser and let the authorization redirect finish.</li>
+          <li>Confirm your active workspace using the read-only prompt below.</li>
+        </ol>
+        <p>If you prefer manual setup, use the configuration below. Use one installation method to avoid duplicate entries.</p>
+        <details>
+          <summary>Manual Cursor setup</summary>
+          <p>Merge this entry into <code>mcpServers</code> in <code>.cursor/mcp.json</code>, then connect from Cursor’s MCP settings.</p>
         <pre><code>{
   "mcpServers": {
     "contextqa": {
+      "type": "http",
       "url": "https://mcp.contextqa.com/mcp"
     }
   }
 }</code></pre>
-      </details>
+        </details>
+        <p><a href="https://contextqa.com/integrations/cursor/?utm_source=github&amp;utm_medium=developer_referral&amp;utm_campaign=contextqa_testing_lab&amp;utm_content=first_pr_cursor_setup">See the ContextQA Cursor integration</a> or <a href="https://contextqa.com/blog/run-tests-from-cursor/?utm_source=github&amp;utm_medium=developer_referral&amp;utm_campaign=contextqa_testing_lab&amp;utm_content=first_pr_cursor_walkthrough">follow the full testing walkthrough</a>.</p>
+      </section>
       <p><a href="https://mcp.contextqa.com/docs">Official setup instructions and troubleshooting</a></p>
     </section>
     <section class="next">
