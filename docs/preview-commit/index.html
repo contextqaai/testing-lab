@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your preview running your commit? | Testing Lab</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f2f5fa; color: #142339; font: 1rem/1.55 system-ui, sans-serif }
+  main { width: min(100% - 2rem, 51rem); margin: 3rem auto }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -.04em; margin: 1rem 0 }
+  p { max-width: 67ch }
+  section { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; margin: 1rem 0 }
+  button { background: #144cb3; color: white; font: inherit; font-weight: 650; border: 0; padding: .65rem 1rem; border-radius: 7px; cursor: pointer }
+  button:disabled { opacity: .63; cursor: default }
+  a { color: #1647a0 }
+  pre { overflow: auto; background: #eef2f8; padding: 1rem; border-radius: 7px }
+  code { overflow-wrap: anywhere }
+  #results p { margin: .5rem 0 }
+  .pass { color: #116242 }
+  .block { color: #a02929 }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Breadcrumb"><a href="../first-pr/">Testing Lab</a> / Preview revision</nav>
+  <h1>The preview is green.<br>Is it even running your commit?</h1>
+  <p>Both preview fixtures render the same dashboard. Run a shallow smoke check and then require the preview to serve the expected revision before trusting that check.</p>
+  <section aria-labelledby="run-title">
+    <h2 id="run-title">Check both previews</h2>
+    <p>Expected revision <code id="expected"></code>. The exercise uses two static fixtures with synthetic build identifiers.</p>
+    <button id="run" type="button">Run both checks</button>
+    <div id="results" aria-live="polite"></div>
+    <p><a id="download" hidden download="preview-revision-receipt.json">Download JSON receipt</a></p>
+    <details id="details" hidden><summary>Inspect raw result</summary><pre id="receipt"></pre></details>
+  </section>
+  <p>On your own preview, inject the full deployed revision at build time. Compare it with the revision CI intended to deploy, then run the feature assertion against that same deployment. Use the merge revision if your preview builds a merge commit.</p>
+  <p><a href="stale.html">Stale fixture</a> · <a href="current.html">Matching fixture</a> · <a href="https://github.com/contextqaai/testing-lab">Source on GitHub</a></p>
+</main>
+<script type="module">
+  const expectedRevision = 'b72e9c0412acbf50ec1a9444fd166f07060e71ef';
+  const fixtures = [
+    { name: 'Stale preview', path: 'stale.html' },
+    { name: 'Matching preview', path: 'current.html' }
+  ];
+  const run = document.querySelector('#run');
+  const results = document.querySelector('#results');
+  const download = document.querySelector('#download');
+  const details = document.querySelector('#details');
+  document.querySelector('#expected').textContent = expectedRevision;
+
+  async function checkFixture({ name, path }) {
+    const response = await fetch(path, { cache: 'no-store', redirect: 'error' });
+    if (!response.ok) throw new Error(`${name} returned HTTP ${response.status}.`);
+    const preview = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const observedRevision = preview.querySelector('meta[name="build-revision"]')?.content ?? null;
+    const smokePassed = preview.querySelector('main h1')?.textContent.trim() === 'Dashboard';
+    const revisionMatched = observedRevision === expectedRevision;
+    const verdict = !revisionMatched ? 'blocked' : smokePassed ? 'passed' : 'failed';
+    return { name, path, httpStatus: response.status, observedRevision, smokePassed, revisionMatched, verdict };
+  }
+
+  let receiptUrl;
+  run.addEventListener('click', async () => {
+    run.disabled = true;
+    if (receiptUrl) URL.revokeObjectURL(receiptUrl);
+    download.hidden = true;
+    details.hidden = true;
+    results.textContent = 'Checking both preview responses…';
+    try {
+      const checks = await Promise.all(fixtures.map(checkFixture));
+      const receipt = { exercise: 'preview-revision', version: 1, ranAt: new Date().toISOString(), expectedRevision, checks };
+      const json = JSON.stringify(receipt, null, 2);
+      results.replaceChildren(...checks.map(check => {
+        const row = document.createElement('p');
+        const verdict = document.createElement('strong');
+        verdict.className = check.verdict === 'passed' ? 'pass' : 'block';
+        verdict.textContent = check.verdict.toUpperCase();
+        row.append(`${check.name} · Smoke ${check.smokePassed ? 'passed' : 'failed'} · `, verdict);
+        return row;
+      }));
+      document.querySelector('#receipt').textContent = json;
+      receiptUrl = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      download.href = receiptUrl;
+      download.hidden = false;
+      details.hidden = false;
+    } catch (error) {
+      results.textContent = `Check could not finish. ${error.message}`;
+    } finally {
+      run.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
