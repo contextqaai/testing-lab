@@ -1,0 +1,27 @@
+{
+  "jenkinsVersion": "2.580.3",
+  "jobType": "Freestyle",
+  "fixtureType": "Local static HTML",
+  "builds": [
+    {
+      "job": "preview-stale",
+      "number": 1,
+      "startedAt": "2027-01-01T01:47:43.463000+00:00",
+      "jenkinsResult": "FAILURE",
+      "expectedRevision": "b72e9c0412acbf50ec1a9444fd166f07060e71ef",
+      "servedRevision": "a16f02bf9fb20c253eece912bcd0a59dfd081885",
+      "smokePassed": true,
+      "result": "blocked"
+    },
+    {
+      "job": "preview-current",
+      "number": 1,
+      "startedAt": "2027-01-01T01:47:44.013000+00:00",
+      "jenkinsResult": "SUCCESS",
+      "expectedRevision": "b72e9c0412acbf50ec1a9444fd166f07060e71ef",
+      "servedRevision": "b72e9c0412acbf50ec1a9444fd166f07060e71ef",
+      "smokePassed": true,
+      "result": "passed"
+    }
+  ]
+}
