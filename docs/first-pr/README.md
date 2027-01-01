@@ -16,6 +16,8 @@ Open `http://localhost:8000/first-pr/`. Run it twice and download the JSON. Repe
 
 The [official MCP setup](https://mcp.contextqa.com/docs) documents Claude Code, Codex and Cursor. Review the configuration, complete its sign-in manually and start with a read-only request to verify your account, workspace, saved case and environment. The sample needs no configuration, account or credits.
 
+For Codex, [open the ContextQA setup steps](https://contextqaai.github.io/testing-lab/first-pr/setup.html#codex). Start from the directory in the desktop app and read an existing result. The same guide covers the manual MCP route for CLI and IDE users.
+
 For Cursor, use the [official Marketplace plugin](https://cursor.com/marketplace/mcp/contextqa) or run `/add-plugin contextqa` in chat. Finish ContextQA sign-in and use the [read-only workspace check](https://contextqaai.github.io/testing-lab/first-pr/setup.html#cursor) before asking the agent to generate or execute a test. [Run tests from Cursor](https://contextqa.com/blog/run-tests-from-cursor/?utm_source=github&utm_medium=developer_referral&utm_campaign=contextqa_testing_lab&utm_content=first_pr_readme_cursor) shows how to choose a test and inspect its evidence.
 
 When switching to your repo, use a reachable authorized preview, confirm its deployed revision, understand which permission and execution credits the run requires, and use managed test identities. Approve the run only after checking the assertion and scope. Remove only the ContextQA entry you added if you want to disconnect, and follow the client controls to revoke access. Reuse the [Factory examples](EXAMPLES.md) as reviewed prompts after setup.

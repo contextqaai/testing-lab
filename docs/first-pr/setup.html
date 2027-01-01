@@ -23,12 +23,25 @@
         <pre><code>claude mcp add --transport http contextqa https://mcp.contextqa.com/mcp</code></pre>
         <p>Run from your project. Open Claude Code and use <code>/mcp</code> to inspect the server and sign in.</p>
       </details>
-      <details>
-        <summary>Codex</summary>
-        <pre><code>codex mcp add contextqa --url https://mcp.contextqa.com/mcp
+      <section id="codex">
+        <h3>Codex</h3>
+        <ol>
+          <li>In the ChatGPT desktop app, open Plugins from Codex and find <strong>ContextQA</strong>. You can also open the <a href="https://chatgpt.com/plugins/plugin_asdk_app_6afcc30722788191b34179d779f31c6f">ContextQA directory listing</a>.</li>
+          <li>Follow the install and Connect prompts, then finish ContextQA sign-in in the browser. Check that the account is the one you intend to use.</li>
+          <li>In a new Codex session, choose ContextQA and ask for one result. You can try this without starting another test.</li>
+        </ol>
+        <pre><code>Use ContextQA to show the latest completed test run in the connected
+workspace. Include what failed and a result link if available.</code></pre>
+        <p>If the workspace has no results, ask for a saved test or <a href="./">try the sample without signing in</a>. If you see the wrong workspace, stop before running anything and reconnect with the intended account. Ask your admin if plugins are disabled.</p>
+        <details>
+          <summary>Manual setup for the Codex CLI or IDE extension</summary>
+          <p>Use a single connection method in your Codex configuration. If you need a manual connection, register the server in the CLI, finish sign-in and then reopen your Codex session.</p>
+          <pre><code>codex mcp add contextqa --url https://mcp.contextqa.com/mcp
+codex mcp login contextqa
 codex mcp get contextqa</code></pre>
-        <p>The add command registers the server in your user configuration. Use <code>codex mcp login contextqa</code> when ready to authenticate.</p>
-      </details>
+          <p>The CLI also offers a plugin browser where available. The IDE extension uses MCP configuration. <a href="https://learn.chatgpt.com/docs/plugins">See supported plugin surfaces</a>.</p>
+        </details>
+      </section>
       <section id="cursor">
         <h3>Cursor</h3>
         <ol>
